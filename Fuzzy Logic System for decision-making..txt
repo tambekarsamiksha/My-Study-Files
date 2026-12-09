@@ -1,0 +1,208 @@
+Q2) Write a Python Program for a Fuzzy Logic System for Decision-Making
+2. Theory : Fuzzy Logic is a form of logic used in AI 
+that deals with approximate reasoning rather than only true or false values.
+In traditional Boolean logic, a statement is either 0 (False) or 1 (True). 
+In Fuzzy Logic, values can range between 0 and 1.
+For example:
+- 0 = Not a member.
+- 0.5 = Partially a member.
+- 1 = Fully a member.
+Main Components of Fuzzy Logic : 
+1. Fuzzification: Converts crisp input values into fuzzy membership values.
+2. Rule Base: Contains IF-THEN rules.
+3. Inference Engine: Applies fuzzy rules to make decisions.
+4. Defuzzification: Converts fuzzy output into a crisp numerical value.
+Example: Student Performance Decision System
+We will create a simple system to evaluate student performance based on marks.
+- Input: Student marks (0–100).
+- Output: Performance level.
+- Rules:
+  - If marks are low, performance is poor.
+  - If marks are medium, performance is average.
+  - If marks are high, performance is excellent.
+
+Algorithm
+1. Start the program.
+2. Accept student marks as input.
+3. Define fuzzy membership functions for Low, Medium, and High marks.
+4. Apply IF-THEN fuzzy rules.
+5. Calculate the output using the fuzzy rules.
+6. Display the student performance.
+7. Stop the program.
+
+Python Program :
+This program uses simple IF-ELSE conditions and membership functions. It does not require installing any additional Python library.
+
+# Fuzzy Logic System for Decision Making
+# Function to calculate membership values
+def fuzzy_logic(marks):
+
+    # Membership values
+    low = max(0, min(1, (50 - marks) / 30))
+    medium = max(0, 1 - abs(marks - 50) / 30)
+    high = max(0, min(1, (marks - 50) / 30))
+
+    print("\nFuzzy Membership Values:")
+    print("Low:", round(low, 2))
+    print("Medium:", round(medium, 2))
+    print("High:", round(high, 2))
+
+    # Decision making using fuzzy rules
+    if low >= medium and low >= high:
+        result = "Poor Performance"
+
+    elif medium >= low and medium >= high:
+        result = "Average Performance"
+
+    else:
+        result = "Excellent Performance"
+
+    return result
+# Main program
+marks = float(input("Enter student marks (0-100): "))
+
+if 0 <= marks <= 100:
+
+    result = fuzzy_logic(marks)
+
+    print("\nFinal Decision:", result)
+
+else:
+    print("Invalid Marks! Enter marks between 0 and 100.")
+
+Sample Output : 
+Example 1:
+Enter student marks (0-100): 20
+Fuzzy Membership Values:
+Low: 1
+Medium: 0
+High: 0
+Final Decision: Poor Performance
+
+Example 2:
+Enter student marks (0-100): 50
+Fuzzy Membership Values:
+Low: 0
+Medium: 1
+High: 0
+Final Decision: Average Performance
+
+Example 3:
+Enter student marks (0-100): 90
+Fuzzy Membership Values:
+Low: 0
+Medium: 0
+High: 1
+Final Decision: Excellent Performance
+
+Explanation of Output
+The program accepts student marks and calculates the membership values for three fuzzy categories.
+===========================================
+Marks	Low	Medium	High	Decision
+===========================================
+20	1.00	0.00	0.00	Poor
+50	0.00	1.00	0.00	Average
+90	0.00	0.00	1.00	Excellent
+The category with the highest membership value is selected as the final decision.
+
+Code Explanation :
+===================================================================================
+Statement		Explanation
+===================================================================================
+fuzzy_logic()		Defines the fuzzy decision-making function.
+marks			Stores the student's marks.
+low			Calculates membership value for low marks.
+medium			Calculates membership value for medium marks.
+high			Calculates membership value for high marks.
+max()			Ensures the membership value is not below zero.
+min()			Restricts the membership value to a maximum of one.
+if-elif-else		Selects the category with the highest membership value.
+round()			Displays membership values up to two decimal places.
+===================================================================================
+
+Complexity		Description
+====================================================
+Time Complexity		O(1) – Constant time.
+Space Complexity	O(1) – Constant space.
+
+Applications of Fuzzy Logic : 
+1. Automatic washing machines.
+2. Air conditioning systems.
+3. Traffic control systems.
+4. Medical diagnosis.
+5. Decision-making systems.
+6. Robotics.
+7. Weather prediction.
+8. Industrial automation.
+
+Advantages:
+- Easy to understand and implement.
+- Handles uncertain and approximate information.
+- Supports human-like reasoning.
+- Useful for decision-making problems.
+- Does not require perfectly accurate input values.
+Limitations:
+- Membership functions must be designed properly.
+- Results depend on the selected rules.
+- Complex systems may require many rules.
+- Different membership functions can produce different decisions.
+
+Viva Questions and Answers
+Q1. What is Fuzzy Logic?
+Fuzzy Logic is a type of logic that handles 
+approximate reasoning using values between 0 and 1.
+
+Q2. Who introduced Fuzzy Logic?
+Lotfi A. Zadeh introduced Fuzzy Logic in 1965.
+
+Q3. What is the difference between Boolean Logic and Fuzzy Logic?
+Boolean Logic uses only 0 and 1, whereas Fuzzy Logic uses values between 0 and 1.
+
+Q4. What is a membership function?
+A membership function determines the degree to which an input belongs to a fuzzy set.
+
+Q5. What is fuzzification?
+Fuzzification converts crisp input values into fuzzy membership values.
+
+Q6. What is defuzzification?
+Defuzzification converts fuzzy output into a crisp numerical value.
+
+Q7. What is a fuzzy rule?
+A fuzzy rule is an IF-THEN statement used for decision-making.
+
+Q8. What are the main components of a Fuzzy Logic System?
+Fuzzification, Rule Base, Inference Engine, and Defuzzification.
+
+Q9. What is the range of fuzzy membership values?
+The range is from 0 to 1.
+
+Q10. Give two applications of Fuzzy Logic.
+Washing machines and air conditioning systems.
+
+Q11. What is the purpose of max() and min() in this program?
+They restrict the calculated membership values to the range 0 to 1.
+
+Q12. Is Fuzzy Logic useful for decision-making?
+Yes. It helps make decisions when information is uncertain or approximate.
+
+Quick Revision for Exam :
+
+Point			Answer
+======================================
+Technique		Fuzzy Logic
+Introduced By		Lotfi A. Zadeh
+Year			1965
+Membership Range	0 to 1
+Input			Student Marks
+Fuzzy Sets		Low, Medium, High
+Rules			IF-THEN
+Output			Poor, Average, Excellent
+Time Complexity		O(1)
+Space Complexity	O(1)
+
+Important exam note: 
+This is a simplified fuzzy-style decision program using 
+membership values and a maximum-membership rule. 
+A complete Mamdani Fuzzy Logic System also uses fuzzy rule 
+aggregation and defuzzification, but this version is easier to 
+write and explain in a practical examination.

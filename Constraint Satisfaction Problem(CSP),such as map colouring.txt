@@ -1,0 +1,265 @@
+Q2) Implement a Constraint Satisfaction Problem (CSP), Such as Map Colouring
+Technique Used: Constraint Satisfaction Problem (CSP) using Backtracking Algorithm
+
+Theory :  A Constraint Satisfaction Problem (CSP) is an AI problem 
+in which values are assigned to variables while satisfying a set of given constraints.
+
+A CSP consists of three main components:
+1. Variables: The elements that need values.
+2. Domains: The possible values that can be assigned to variables.
+3. Constraints: Rules that must be satisfied during value assignment.
+Map Colouring Problem : Map Colouring is a classical example of a Constraint Satisfaction Problem.
+The objective is to colour different regions of a map such that no two adjacent regions have the same colour.
+
+For this program, we consider four regions:
+- A
+- B
+- C
+- D
+Available colours:
+- Red
+- Green
+- Blue
+Constraint: No two adjacent regions should have the same colour.
+Example Map
+-----------------------------------------
+|	A		|	E	|
+|			|		|
+|----------------------------------------
+|		|		|	|
+|	B	|	C	|    D	|
+|		|		|	|
+|----------------------------------------
+
+CSP Components : 
+===================================================================================
+Component			Description
+===================================================================================
+Variables		A, B, C, D
+Domain			Red, Green, Blue
+Constraints		Adjacent regions must have different colours
+Algorithm		Backtracking
+Goal			Assign colours to all regions without violating constraints
+===================================================================================
+
+Algorithm : 
+1. Define the regions as variables.
+2. Define the available colours as the domain.
+3. Define the adjacency relationships between regions.
+4. Select an uncoloured region.
+5. Assign a colour to the selected region.
+6. Check whether the assigned colour satisfies all constraints.
+7. If the colour is valid, move to the next region.
+8. If the colour is invalid, try another colour.
+9. If no colour is valid, backtrack to the previous region.
+10. Repeat until all regions are coloured successfully.
+11. Display the final colour assignment.
+
+Python Program : 
+# Map Colouring using CSP and Backtracking
+# Define regions
+regions = ['A', 'B', 'C', 'D']
+
+# Define available colours
+colors = ['Red', 'Green', 'Blue']
+
+# Define adjacency relationships
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D'],
+    'D': ['B', 'C']
+}
+
+# Store colour assignments
+assignment = {}
+
+# Check whether a colour is valid
+def is_valid(region, color):
+
+    for neighbor in graph[region]:
+
+        if neighbor in assignment:
+            if assignment[neighbor] == color:
+                return False
+
+    return True
+
+# Backtracking function
+def backtracking(index):
+
+    # All regions are coloured
+    if index == len(regions):
+        return True
+
+    # Select next region
+    region = regions[index]
+
+    # Try each available colour
+    for color in colors:
+
+        if is_valid(region, color):
+
+            assignment[region] = color
+
+            # Recursively colour next region
+            if backtracking(index + 1):
+                return True
+
+            # Backtrack
+            del assignment[region]
+
+    return False
+
+# Main program
+if backtracking(0):
+
+    print("Map Colouring Solution Found!\n")
+
+    for region in regions:
+        print(region, ":", assignment[region])
+
+else:
+    print("No solution exists!")
+
+
+Sample Output
+Map Colouring Solution Found!
+A : Red
+B : Green
+C : Blue
+D : Red
+Solution Found
+
+Explanation of Output : The program assigns colours to each region while checking the constraints.
+=================================================================================================
+Region		Assigned Colour		Explanation
+=================================================================================================
+A		Red			First region is assigned Red.
+B		Green			B is adjacent to A, so it cannot be Red.
+C		Blue			C is adjacent to A and B, so it cannot use Red or Green.
+D		Red			D is adjacent to B and C, so Red is valid.
+=================================================================================================
+
+Final Map Colouring
+Colour Assignment
+----------------------
+A		B	
+Red		Green
+----------------------
+C		D
+Blue		Red
+----------------------
+All adjacency constraints are satisfied.
+Therefore, all four regions are successfully coloured without violating any constraints.
+
+Code Explanation : 
+==============================================================================================
+Function / Statement				Explanation
+==============================================================================================
+regions					Stores the regions that need colouring.
+colors					Stores the available colours.
+graph					Represents adjacency relationships between regions.
+assignment				Stores the assigned colours.
+is_valid()				Checks whether a colour satisfies the constraints.
+backtracking()				Assigns colours using recursive backtracking.
+assignment[region] = color		Assigns a colour to a region.
+del assignment[region]			Removes an invalid assignment during backtracking.
+backtracking(0)				Starts the colouring process from the first region.
+===============================================================================================
+8. Time and Space Complexity
+Let:
+- N = Number of regions.
+- K = Number of available colours.
+------------------------------------------------------------------------------------------------------
+Complexity			Description
+------------------------------------------------------------------------------------------------------
+Time Complexity		O(K^N) in the worst case.
+Space Complexity	O(N) for assignments and recursion stack, excluding the graph representation.
+------------------------------------------------------------------------------------------------------
+The algorithm may explore multiple colour combinations before finding a valid solution.
+
+Applications of CSP : 
+1. Map Colouring Problems.
+2. Sudoku Solving.
+3. Timetable Scheduling.
+4. Examination Scheduling.
+5. Resource Allocation.
+6. Job Scheduling.
+7. N-Queens Problem.
+8. Artificial Intelligence Planning.
+
+Advantages:
+- Easy to understand and implement.
+- Finds a valid solution when one exists, provided the search is exhaustive.
+- Backtracking avoids continuing with invalid assignments.
+- Can solve many real-world constraint-based problems.
+Limitations:
+- May take considerable time for large problems.
+- The number of possible combinations can increase exponentially.
+- Performance depends on the number of variables, domains, and constraints.
+- Basic backtracking does not use advanced techniques such as forward checking or constraint propagation.
+
+Viva Questions and Answers
+Q1. What is CSP?
+CSP stands for Constraint Satisfaction Problem. 
+It is a problem in which values are assigned to variables while satisfying given constraints.
+
+Q2. What are the three main components of CSP
+Variables, Domains, and Constraints.
+
+Q3. What is the Map Colouring Problem?
+It is a problem of assigning colours to different regions such that adjacent regions have different colours.
+
+Q4. Which algorithm is used in this program?
+Backtracking Algorithm.
+
+Q5. What is backtracking?
+Backtracking is a problem-solving technique that tries possible solutions 
+and returns to previous steps when a constraint is violated.
+
+Q6. What is a variable in CSP?
+A variable is an element that needs a value, such as a region on a map.
+
+Q7. What is a domain in CSP?
+A domain is the set of possible values that can be assigned to a variable.
+
+Q8. What is a constraint?
+A constraint is a rule that restricts the values that variables can take.
+
+Q9. What is the purpose of is_valid()?
+It checks whether assigning a particular colour to a region violates any adjacency constraint.
+
+Q10. What is the purpose of assignment?
+It stores the colours assigned to the different regions.
+
+Q11. Why is recursion used in backtracking?
+Recursion is used to assign values to variables one by one and explore possible solutions.
+
+Q12. What happens when a constraint is violated?
+The algorithm removes the incorrect assignment and tries another value.
+
+Q13. Can CSP have multiple solutions?
+Yes. A CSP can have one, multiple, or no valid solutions.
+
+Q14. What is the time complexity of backtracking in map colouring?
+The worst-case time complexity is \(O(K^N)\), where K is the number of colours and N is the number of regions.
+
+Q15. Give some applications of CSP.
+Map colouring, Sudoku, timetable scheduling, examination scheduling, and N-Queens problems.
+
+Quick Revision for Exam : 
+================================================================
+Point					Answer
+================================================================
+Full Form			Constraint Satisfaction Problem
+Example				Map Colouring
+Algorithm			Backtracking
+Variables			A, B, C, D
+Domain				Red, Green, Blue
+Constraint			Adjacent regions must have different colours
+Main Function			backtracking()
+Validation Function		is_valid()
+Time Complexity			O(K^N)
+Space Complexity		O(N)
+Result				Valid colour assignment

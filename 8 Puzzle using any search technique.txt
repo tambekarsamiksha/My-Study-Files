@@ -1,0 +1,318 @@
+Q2) Solve the 8-Puzzle Problem Using Any Search Technique in Python
+Search Technique Used: A (A-Star) Search Algorithm*
+1. Aim
+To implement the 8-Puzzle problem using the A* Search Algorithm in Python and find the optimal sequence of moves required to reach the goal state.
+2. Theory
+The 8-Puzzle Problem is a classical Artificial Intelligence problem that consists of a 3 × 3 board containing eight numbered tiles and one blank space.
+
+The objective is to arrange the tiles in a specific order by moving the blank space up, down, left, or right.
+
+Initial State
+
+1  2  3
+4  _  6
+7  5  8
+Here, 0 represents the blank space.
+
+Goal State
+
+1  2  3
+4  5  6
+7  8  _
+
+The objective is to arrange all tiles in the correct order.
+A* Search Algorithm
+A* is an informed search algorithm that uses the following evaluation function: f(n) = g(n) + h(n)
+
+Where:
+- g(n): Actual cost from the initial state to the current state.
+- h(n): Estimated cost from the current state to the goal state.
+- f(n): Total estimated cost of the solution path.
+In this program, we use the Manhattan Distance Heuristic.
+h(n) = sum (|x_1-x_2| + |y_1-y_2|)
+It calculates the total distance of each numbered tile from its correct position. The blank space is not included.
+
+Algorithm : 
+1. Start with the initial state of the puzzle.
+2. Define the required goal state.
+3. Calculate the Manhattan Distance of the initial state.
+4. Insert the initial state into a priority queue.
+5. Select the state with the lowest \(f(n)\) value.
+6. Check whether the current state matches the goal state.
+7. If the goal is reached, display the solution path.
+8. Otherwise, generate all possible moves of the blank space.
+9. Calculate the new cost and heuristic value for each new state.
+10. Add unexplored or improved states to the priority queue.
+11. Repeat until the goal state is found or no states remain.
+
+Python Program : 
+
+import heapq
+
+# Initial state
+initial = (1, 2, 3,
+           4, 0, 6,
+           7, 5, 8)
+
+# Goal state
+goal = (1, 2, 3,
+        4, 5, 6,
+        7, 8, 0)
+
+# Manhattan Distance Heuristic
+def heuristic(state):
+    distance = 0
+
+    for i in range(9):
+        if state[i] != 0:
+            current_row = i // 3
+            current_col = i % 3
+
+            goal_index = goal.index(state[i])
+            goal_row = goal_index // 3
+            goal_col = goal_index % 3
+
+            distance += abs(current_row - goal_row)
+            distance += abs(current_col - goal_col)
+
+    return distance
+
+# Generate possible next states
+def get_neighbors(state):
+    neighbors = []
+
+    blank = state.index(0)
+    row = blank // 3
+    col = blank % 3
+
+    moves = [
+        (-1, 0),  # Up
+        (1, 0),   # Down
+        (0, -1),  # Left
+        (0, 1)    # Right
+    ]
+
+    for dr, dc in moves:
+        new_row = row + dr
+        new_col = col + dc
+
+        if 0 <= new_row < 3 and 0 <= new_col < 3:
+            new_blank = new_row * 3 + new_col
+
+            new_state = list(state)
+
+            # Swap blank with adjacent tile
+            new_state[blank], new_state[new_blank] = (
+                new_state[new_blank], new_state[blank]
+            )
+
+            neighbors.append(tuple(new_state))
+
+    return neighbors
+
+# A* Search Algorithm
+def astar(start):
+    priority_queue = []
+
+    heapq.heappush(
+        priority_queue,
+        (heuristic(start), 0, start)
+    )
+
+    parent = {start: None}
+    g_cost = {start: 0}
+
+    while priority_queue:
+
+        f, cost, current = heapq.heappop(priority_queue)
+
+        if cost != g_cost[current]:
+            continue
+
+        if current == goal:
+            path = []
+
+            while current is not None:
+                path.append(current)
+                current = parent[current]
+
+            return path[::-1]
+
+        for neighbor in get_neighbors(current):
+
+            new_cost = cost + 1
+
+            if neighbor not in g_cost or new_cost < g_cost[neighbor]:
+
+                g_cost[neighbor] = new_cost
+                parent[neighbor] = current
+
+                new_f = new_cost + heuristic(neighbor)
+
+                heapq.heappush(
+                    priority_queue,
+                    (new_f, new_cost, neighbor)
+                )
+
+    return None
+
+
+# Display solution
+solution = astar(initial)
+
+if solution:
+    print("Solution Found!")
+    print("Total Moves:", len(solution) - 1)
+
+    for step, state in enumerate(solution):
+        print("\nStep", step)
+
+        for i in range(0, 9, 3):
+            print(state[i:i+3])
+else:
+    print("No solution exists.")
+
+
+Sample Output : 
+Solution Found!
+Total Moves: 2
+
+Step 0
+(1, 2, 3)
+(4, 0, 6)
+(7, 5, 8)
+
+Step 1
+(1, 2, 3)
+(4, 5, 6)
+(7, 0, 8)
+
+Step 2
+(1, 2, 3)
+(4, 5, 6)
+(7, 8, 0)
+
+Goal State Reached
+
+Explanation of the Output : 
+The initial state is:
+1  2  3
+4  _  6
+7  5  8
+
+
+The algorithm moves the blank space as follows:
+
+Step 1: Move the blank space down.
+1  2  3
+4  5  6
+7  _  8
+
+
+Step 2: Move the blank space right.
+1  2  3
+4  5  6
+7  8  _
+
+The goal state is reached in 2 moves.
+
+Code Explanation :
+============================================================================================
+Function / Statement		Explanation
+============================================================================================
+initial				Defines the initial puzzle state.
+goal				Defines the target puzzle state.
+heuristic()			Calculates Manhattan Distance.
+get_neighbors()			Generates all valid movements of the blank space.
+heapq				Maintains a priority queue based on the lowest cost.
+parent				Stores the previous state to reconstruct the solution path.
+g_cost				Stores the actual cost of reaching each state.
+astar()				Implements the A* search algorithm.
+solution			Stores the sequence of states from initial to goal.
+=============================================================================================
+
+Time and Space Complexity :
+========================================================================================================================================
+Complexity						Description
+========================================================================================================================================
+Time Complexity		Worst-case exponential in the search depth; A* may explore many states.
+Space Complexity	O(V) for the stored states, priority queue, and parent information, where V is the number of discovered states.
+========================================================================================================================================
+
+The 8-Puzzle has a finite state space of 9! possible arrangements, of which 9!/2 are reachable from a given valid initial state.
+
+Applications of the 8-Puzzle Problem :
+1. Artificial Intelligence search techniques.
+2. Problem-solving systems.
+3. Pathfinding and navigation.
+4. Heuristic search algorithms.
+5. Robotics and planning.
+6. Game development and puzzle-solving applications.
+
+Advantages:
+- Finds an optimal solution when using an admissible heuristic such as Manhattan Distance.
+- Reduces unnecessary searching compared with uninformed search methods.
+- Demonstrates intelligent problem-solving techniques.
+- Can solve different valid initial puzzle configurations.
+Limitations:
+- Requires considerable memory for complex puzzles.
+- Performance decreases as puzzle complexity increases.
+- Some initial arrangements are unsolvable.
+- A* may explore many states before finding the goal.
+
+Viva Questions and Answers : 
+
+Q1. What is the 8-Puzzle problem?
+The 8-Puzzle problem is an AI problem consisting of eight numbered tiles and one blank space arranged in a 3 × 3 board. 
+The objective is to reach a specified goal arrangement.
+
+Q2. Which search algorithm is used in this program?
+A* (A-Star) Search Algorithm.
+
+Q3. What is A Search?*
+A* is an informed search algorithm that finds a path using actual cost and estimated cost.
+
+Q4. What is a heuristic function?
+A heuristic function estimates the cost or distance from the current state to the goal state.
+
+Q5. What is Manhattan Distance?
+Manhattan Distance is the sum of the horizontal and vertical distances of each tile from its goal position.
+
+Q6. What is the formula of A?*
+f(n) = g(n) + h(n)
+
+Q7. What is the role of heapq?
+It implements a priority queue that selects the state with the lowest priority value.
+
+Q8. What does zero represent in the program?
+Zero represents the blank space in the puzzle.
+
+Q9. How many possible moves can the blank space have?
+The blank space can have a maximum of four moves: up, down, left, and right.
+
+Q10. Is every 8-Puzzle configuration solvable?
+No. Only half of all possible arrangements are reachable from a particular valid configuration.
+
+Q11. What is the advantage of A over BFS?*
+A* uses heuristic information to guide the search towards the goal, whereas BFS explores states level by level.
+
+Q12. What is the purpose of the parent dictionary?
+It stores the previous state of each discovered state to reconstruct the final solution path.
+
+Q13. Does A guarantee an optimal solution?*
+Yes, when the heuristic is admissible and the algorithm correctly handles improved paths, as in this implementation.
+
+Quick Revision for Exam
+========================================================
+Point			Answer
+========================================================
+Problem			8-Puzzle
+Technique		A* Search
+Board Size		3 × 3
+Total Tiles		8 + 1 Blank
+Heuristic		Manhattan Distance
+Evaluation Function	f(n) = g(n) + h(n)
+Python Module		heapq
+Goal			Arrange tiles in correct order
+Sample Solution		2 moves
+========================================================

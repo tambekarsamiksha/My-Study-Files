@@ -1,0 +1,143 @@
+Q2) Implement Depth First Search (DFS) Using Recursion
+Theory : 
+Depth First Search (DFS) is a graph traversal algorithm used to visit all the vertices of a graph 
+by exploring as far as possible along each branch before backtracking.
+DFS starts from a selected vertex and visits an unvisited adjacent vertex. 
+It continues moving deeper into the graph until there are no unvisited adjacent vertices. 
+Then, it backtracks to explore other paths.
+DFS can be implemented using a Stack data structure or Recursion.
+Important points : 
+1. DFS stands for Depth First Search.
+2. It is a graph traversal algorithm.
+3. It explores vertices deeply before backtracking.
+4. It can be implemented using recursion.
+5. It uses a visited set to avoid visiting vertices repeatedly.
+6. It follows the depth-first approach.
+7. It is useful for detecting cycles and finding connected components.
+Example of DFS Traversal
+Consider the following graph:
+
+
+
+Suppose we start DFS from vertex A.
+
+Traversal order (depending on the order of neighbours):
+
+A → B → D → E → F → C
+
+DFS first explores one path completely and then backtracks to explore other available paths.
+
+Algorithm :
+1. Start the program.
+2. Create a graph using an adjacency list.
+3. Select the starting vertex.
+4. Create an empty visited set.
+5. Define a recursive DFS function.
+6. Mark the current vertex as visited.
+7. Print the current vertex.
+8. Visit all adjacent vertices of the current vertex.
+9. If an adjacent vertex is not visited, call the DFS function recursively for that vertex.
+10. Continue until all reachable vertices are visited.
+11. Stop the program.
+
+Python Program : 
+
+5. Output
+DFS Traversal:
+A B D E F C
+Note: The traversal order depends on the order of adjacent vertices in the adjacency list.
+
+Explanation of the Code (Short) : 
+===================================================================================
+Code					Explanation
+===================================================================================
+graph = {...}				Creates a graph using an adjacency list.
+visited = set()				Stores already visited vertices.
+def DFS(graph, vertex)			Defines the recursive DFS function.
+visited.add(vertex)			Marks the current vertex as visited.
+print(vertex, end=" ")			Displays the current vertex.
+for neighbour in graph[vertex]		Checks all adjacent vertices.
+if neighbour not in visited		Checks whether a vertex is unvisited.
+DFS(graph, neighbour)			Calls the DFS function recursively.
+DFS(graph, 'A')				Starts traversal from vertex A.
+===================================================================================
+
+Time and Space Complexity
+Time Complexity: O(V+E)
+Where:
+- V = Number of vertices.
+- E = Number of edges.
+Each vertex and edge is explored a limited number of times.
+
+Space Complexity: O(V)
+
+The visited set and recursive function call stack require space proportional to the number of vertices.
+
+Applications of DFS : 
+1. Detecting cycles in a graph.
+2. Finding connected components.
+3. Solving maze problems.
+4. Topological sorting.
+5. Pathfinding in graphs.
+6. Checking graph connectivity.
+7. Solving puzzles and backtracking problems.
+
+Viva Questions and Answers
+Q1. What is DFS?
+Ans: DFS stands for Depth First Search. It is a graph traversal algorithm that explores a path deeply before backtracking.
+
+Q2. Which data structure is used in DFS?
+Ans: Stack. In recursive DFS, the system call stack is used.
+
+Q3. What is recursion?
+Ans: Recursion is a programming technique in which a function calls itself.
+
+Q4. What is backtracking in DFS?
+Ans: Backtracking means returning to the previous vertex when no unvisited adjacent vertices are available.
+
+Q5. What is the purpose of the visited set?
+Ans: It prevents repeatedly visiting the same vertex and avoids infinite loops.
+
+Q6. What is an adjacency list?
+Ans: It is a graph representation in which each vertex stores a list of its neighbouring vertices.
+
+Q7. What is the time complexity of DFS?
+Ans: O(V + E).
+
+Q8. What is the space complexity of DFS?
+Ans: O(V).
+
+Q9. What is the difference between BFS and DFS?
+Ans:
+======================================================================================================
+BFS								DFS
+======================================================================================================
+Breadth First Search					Depth First Search
+Uses Queue						Uses Stack or Recursion
+Visits level by level					Explores deeply first
+Finds shortest paths in unweighted graphs		Does not guarantee shortest paths
+======================================================================================================
+
+Q10. What is the base condition in recursive DFS?
+Ans: The condition that prevents further recursive calls when all adjacent vertices have already been visited.
+
+Q11. Can DFS be used for disconnected graphs?
+Ans: Yes, by calling DFS separately for each unvisited vertex.
+
+Q12. What is a vertex?
+Ans: A vertex is a node in a graph.
+
+Q13. What is an edge?
+Ans: An edge is a connection between two vertices.
+
+Q14. What happens if we remove the visited set?
+Ans: The algorithm may repeatedly visit vertices and enter infinite recursion in cyclic graphs.
+
+Q15. Can DFS be implemented without recursion?
+Ans: Yes, DFS can be implemented iteratively using an explicit stack.
+
+Most important Python statements:
+- visited = set() – Creates a visited set.
+- visited.add(vertex) – Marks a vertex as visited.
+- for neighbour in graph[vertex] – Checks adjacent vertices.
+- DFS(graph, neighbour) – Makes a recursive function call.

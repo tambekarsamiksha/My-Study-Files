@@ -1,0 +1,249 @@
+Q2) Write a Python Program for Greedy Best First Search
+
+Theory : Greedy Best First Search is an informed search algorithm used in AI. 
+It selects the next node based on its estimated distance from the goal.
+It always chooses the node with the lowest heuristic value.
+Evaluation Function : f(n) = h(n)
+Where:
+- f(n) = Evaluation function.
+- h(n) = Heuristic value.
+- The heuristic value estimates the distance from the current node to the goal.
+Example : Consider a graph with starting node A and goal node G.
+Node	Heuristic Value
+A	6
+B	4
+C	5
+D	3
+E	2
+G	0
+
+The algorithm selects the node having the lowest heuristic value from the available nodes.
+
+Working of GBFS : 
+1. Start from the initial node.
+2. Calculate or obtain heuristic values.
+3. Insert the initial node into a priority queue.
+4. Select the node with the lowest heuristic value.
+5. Check whether it is the goal node.
+6. If it is not the goal, expand its neighboring nodes.
+7. Add unvisited neighbors to the priority queue.
+8. Repeat until the goal is reached or no nodes remain.
+
+Algorithm : 
+1. Define the graph using an adjacency list.
+2. Define heuristic values for all nodes.
+3. Initialize a priority queue with the starting node.
+4. Create an empty visited set.
+5. Remove the node with the lowest heuristic value.
+6. If the node is already visited, skip it.
+7. Mark the node as visited.
+8. If the node is the goal, display the path.
+9. Otherwise, insert its unvisited neighboring nodes into the priority queue.
+10. Repeat until the goal is found.
+
+Python Program
+
+import heapq
+# Define the graph
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['E'],
+    'D': ['G'],
+    'E': ['G'],
+    'G': []
+}
+
+# Define heuristic values
+heuristic = {
+    'A': 6,
+    'B': 4,
+    'C': 5,
+    'D': 3,
+    'E': 2,
+    'G': 0
+}
+# Greedy Best First Search
+def greedy_best_first_search(start, goal):
+
+    # Initialize priority queue
+    pq = [(heuristic[start], start, [start])]
+    visited = set()
+    while pq:
+
+        h, current, path = heapq.heappop(pq)
+
+        if current in visited:
+            continue
+
+        print("Visiting:", current)
+
+        visited.add(current)
+
+        # Check whether goal is reached
+        if current == goal:
+            print("\nGoal Found!")
+            print("Path:", " -> ".join(path))
+            return path
+
+        # Explore neighboring nodes
+        for neighbor in graph[current]:
+
+            if neighbor not in visited:
+                heapq.heappush(
+                    pq,
+                    (heuristic[neighbor],
+                     neighbor,
+                     path + [neighbor])
+                )
+
+    print("Goal not found!")
+    return None
+
+# Main program
+start = 'A'
+goal = 'G'
+greedy_best_first_search(start, goal)
+
+Sample Output : 
+Visiting: A
+Visiting: B
+Visiting: E
+Visiting: G
+
+Goal Found!
+Path: A -> B -> E -> G
+
+Explanation of Output : 
+The starting node is A, and the goal node is G.
+
+Step 1: Visit A
+
+Available nodes:
+- B = 4
+- C = 5
+The algorithm selects B because it has the lowest heuristic value.
+
+Step 2: Visit B
+
+Available nodes:
+- D = 3
+- E = 2
+The algorithm selects E because its heuristic value is 2.
+
+Step 3: Visit E
+
+Available node:
+- G = 0
+The algorithm selects G.
+
+Step 4: Goal Reached
+Since G is the goal node, the algorithm stops.
+
+Final path: A => B => E => G
+
+7. Code Explanation
+Statement				Explanation
+graph				Stores the graph using an adjacency list.
+heuristic			Stores heuristic values of each node.
+heapq				Provides priority queue functionality.
+pq				Stores nodes according to heuristic priority.
+visited				Stores already visited nodes.
+heappop()			Removes the node with the lowest priority value.
+heappush()			Inserts a new node into the priority queue.
+path + [neighbor]		Updates the path with the next node.
+greedy_best_first_search()	Implements the GBFS algorithm.
+
+8. Time and Space Complexity
+Let V represent the number of vertices and E represent the number of edges.
+===============================================================================
+Complexity			Description
+===============================================================================
+Time Complexity		O((V+E)log V) for this priority-queue implementation.
+Space Complexity	O(V), excluding graph storage.
+===============================================================================
+The actual performance depends on the graph structure and heuristic values.
+
+Applications : 
+1. Route finding and navigation.
+2. Robot path planning.
+3. Artificial Intelligence problem-solving.
+4. Game development.
+5. Search optimization.
+6. Network routing.
+
+Advantages:
+- Simple and easy to implement.
+- Uses heuristic information to guide the search.
+- Can reach the goal quickly when the heuristic is effective.
+- Often explores fewer nodes than uninformed search.
+Limitations:
+- Does not guarantee the shortest path.
+- Depends on the quality of heuristic values.
+- Can make poor decisions with misleading heuristics.
+- May require considerable memory.
+
+Viva Questions and Answers
+Q1. What is Greedy Best First Search?
+It is an informed search algorithm that selects the next node using the lowest heuristic value.
+
+Q2. What is the evaluation function of GBFS?
+f(n) = h(n)
+
+Q3. What is a heuristic function?
+It estimates the distance or cost from the current node to the goal.
+
+Q4. Which Python module is used in this program?
+The heapq module.
+
+Q5. What is a priority queue?
+A data structure that processes elements according to their priority.
+
+Q6. What is the purpose of the visited set?
+It prevents already visited nodes from being explored repeatedly.
+
+Q7. Does GBFS always find the shortest path?
+No. It does not guarantee an optimal solution.
+
+Q8. What is the difference between BFS and GBFS?
+BFS explores nodes level by level, whereas GBFS selects nodes based on heuristic values.
+
+Q9. What is the difference between A and GBFS?*
+A* uses actual path cost and heuristic cost, whereas GBFS uses only heuristic cost.
+A*: f(n) = g(n) + h(n)
+GBFS: f(n) = h(n)
+
+Q10. What is the starting node in this program?
+A.
+
+Q11. What is the goal node?
+G.
+
+Q12. What does a heuristic value of zero indicate?
+It indicates that the node is estimated to be at the goal.
+
+Q13. Is GBFS informed or uninformed search?
+It is an informed search algorithm.
+
+Q14. What is the main disadvantage of GBFS?
+It does not guarantee the optimal or shortest path.
+
+Q15. Can GBFS be used in robotics?
+Yes. It can help robots search for paths towards a destination.
+
+Quick Revision for Exam :
+Point					Answer
+Full Form			Greedy Best First Search
+Search Type			Informed Search
+Formula				f(n) = h(n)
+Main Concept			Lowest heuristic value
+Data Structure			Priority Queue
+Python Module			heapq
+Starting Node			A
+Goal Node			G
+Final Path			A → B → E → G
+Optimal Path Guaranteed?	No
+
+Important: Remember the difference between GBFS and A*. 
+GBFS uses only heuristic cost h(n), 
+while A* uses both actual cost g(n) and heuristic cost h(n).

@@ -1,0 +1,260 @@
+Q2) Implement the A* Algorithm Using a Heuristic Function
+Theory
+A (A-Star) Search Algorithm* is an informed search algorithm used in AI
+to find the shortest or least-cost path from a starting node to a goal node.
+It uses two important values:
+- Actual Cost (g): The cost of the path from the starting node to the current node.
+- Heuristic Cost (h): The estimated cost from the current node to the goal node.
+A* combines both values to calculate the total estimated cost using the evaluation function: f(n) = g(n) + h(n)
+
+Where:
+- f(n) = Total estimated cost.
+- g(n) = Actual cost from the start node.
+- h(n) = Estimated cost from the current node to the goal.
+A* always selects the node with the lowest estimated total cost.
+Important points
+1. A* stands for A-Star Search Algorithm.
+2. It is an informed search algorithm.
+3. It uses a heuristic function to estimate the distance to the goal.
+4. It combines actual cost and estimated cost.
+5. It uses a Priority Queue to select the next node.
+6. It is widely used in pathfinding and navigation.
+7. With an admissible heuristic, A* finds an optimal path under standard conditions.
+3. Working of A* Algorithm
+Consider the following example:
+- Starting node: A
+- Goal node: G
+- The graph contains different paths with different costs.
+- The heuristic function estimates the remaining cost to reach G.
+
+
+The algorithm calculates: f(n) = g(n) + h(n)
+
+For example, if:
+- Actual cost g(n) = 5
+- Heuristic cost h(n) = 3
+Then: f(n) = 5 + 3 = 8
+
+The algorithm selects the node with the smallest f-value and continues until the goal is reached.
+
+Algorithm
+1. Start the program.
+2. Define a graph with nodes, edges, and their costs.
+3. Define a heuristic function for estimating the distance to the goal.
+4. Select the starting node and goal node.
+5. Initialize the priority queue with the starting node.
+6. Set the actual cost of the starting node to zero.
+7. Calculate the evaluation function using \(f(n)=g(n)+h(n)\).
+8. Select the node having the lowest f-value from the priority queue.
+9. If the selected node is the goal, return the shortest path.
+10. Otherwise, explore its neighbouring nodes.
+11. Calculate the new path cost for each neighbour.
+12. If a better path is found, update its cost and parent.
+13. Insert the updated neighbour into the priority queue.
+14. Repeat until the goal is found or the queue becomes empty.
+15. Display the shortest path and its total cost.
+
+Python Program : 
+The following program uses a weighted graph and a heuristic function to find the shortest path from node A to node G.
+
+import heapq
+
+# Creating a weighted graph
+graph = {
+    'A': {'B': 1, 'C': 4},
+    'B': {'A': 1, 'D': 2, 'E': 5},
+    'C': {'A': 4, 'E': 1},
+    'D': {'B': 2, 'G': 5},
+    'E': {'B': 5, 'C': 1, 'G': 3},
+    'G': {'D': 5, 'E': 3}
+}
+
+# Heuristic values
+heuristic = {
+    'A': 6,
+    'B': 5,
+    'C': 4,
+    'D': 4,
+    'E': 2,
+    'G': 0
+}
+
+# A* Search Function
+def astar(start, goal):
+
+    # Priority queue
+    open_list = []
+    heapq.heappush(open_list, (heuristic[start], start))
+
+    # Store actual cost
+    g_cost = {start: 0}
+
+    # Store parent nodes
+    parent = {}
+
+    while open_list:
+
+        # Get node with lowest f-cost
+        f, current = heapq.heappop(open_list)
+
+        # Check whether goal is reached
+        if current == goal:
+
+            path = []
+            while current in parent:
+                path.append(current)
+                current = parent[current]
+
+            path.append(start)
+            path.reverse()
+
+            return path, g_cost[goal]
+
+        # Explore neighbouring nodes
+        for neighbour, cost in graph[current].items():
+
+            new_cost = g_cost[current] + cost
+
+            if neighbour not in g_cost or new_cost < g_cost[neighbour]:
+
+                g_cost[neighbour] = new_cost
+                parent[neighbour] = current
+
+                # Calculate f(n) = g(n) + h(n)
+                f_cost = new_cost + heuristic[neighbour]
+
+                heapq.heappush(
+                    open_list, (f_cost, neighbour)
+                )
+
+    return None, float('inf')
+
+
+# Calling A* function
+start = 'A'
+goal = 'G'
+
+path, cost = astar(start, goal)
+
+print("Shortest Path:", path)
+print("Total Cost:", cost)
+
+
+6. Output
+Jupyter Notebook Output
+Expected output
+
+Shortest Path: ['A', 'B', 'D', 'G']
+Total Cost: 8
+
+Explanation of output:
+
+The algorithm finds the path:
+
+A → B → D → G
+
+Total cost: 1 + 2 + 5 = 8
+There is also another path, A → C → E → G, with the same total cost of 8. 
+The program returns the first optimal path it finds.
+
+Explanation of the Code (Short) : 
+========================================================================================================
+Code						Explanation
+========================================================================================================
+import heapq					Imports the priority queue module.
+graph = {...}					Creates a weighted graph.
+heuristic = {...}				Stores heuristic values for each node.
+def astar(start, goal)				Defines the A* search function.
+heapq.heappush()				Inserts a node into the priority queue.
+heapq.heappop()					Removes the node with the lowest priority value.
+g_cost = {start: 0}				Stores the actual cost from the starting node.
+parent = {}					Stores the parent of each node to reconstruct the path.
+new_cost					Calculates the actual cost of reaching a neighbour.
+f_cost = new_cost + heuristic[neighbour]	Calculates the total estimated cost.
+if current == goal				Checks whether the goal is reached.
+path.reverse()					Reverses the path to get start-to-goal order.
+=========================================================================================================
+
+8. Time and Space Complexity
+Time Complexity:
+For this priority-queue-based graph implementation, 
+with a consistent heuristic and standard graph-search assumptions: O((V+E)log V)
+
+
+Where:
+- V = Number of vertices.
+- E = Number of edges.
+In general search trees, A* can have exponential worst-case complexity.
+
+Space Complexity:O(V+E)
+It stores the graph, priority queue, actual costs, and parent information.
+
+Applications of A* Algorithm : 
+1. GPS Navigation – Finding the shortest route between two locations.
+2. Robotics – Helping robots find paths to reach destinations.
+3. Video Games – Finding paths for computer-controlled characters.
+4. Google Maps-like Systems – Route planning and navigation.
+5. Artificial Intelligence – Solving search and pathfinding problems.
+6. Network Routing – Finding cost-efficient paths between nodes.
+
+Viva Questions and Answers : 
+
+Q1. What is the A algorithm?*
+Ans: A* is an informed search algorithm used to find the shortest or least-cost path between a starting node and a goal node.
+
+Q2. What is a heuristic function?
+Ans: A heuristic function estimates the remaining cost from the current node to the goal node.
+
+Q3. What is the formula of A algorithm?*
+Ans:f(n) = g(n) + h(n)
+
+Q4. What is g(n)?
+Ans: It represents the actual cost from the starting node to the current node.
+
+Q5. What is h(n)?
+Ans: It represents the estimated cost from the current node to the goal node.
+
+Q6. What is f(n)?
+Ans: It represents the total estimated cost of the path.
+
+Q7. Which data structure is used in A?*
+Ans: Priority Queue.
+
+Q8. What is an informed search algorithm?
+Ans: An informed search algorithm uses additional knowledge, such as a heuristic function, to guide the search towards the goal.
+
+Q9. What is an admissible heuristic?
+Ans: An admissible heuristic never overestimates the actual minimum cost to reach the goal.
+
+Q10. Is A an optimal search algorithm?*
+Ans: Yes, A* is optimal when appropriate conditions are satisfied, such as using an admissible heuristic for tree search or a consistent heuristic for standard graph search.
+
+Q11. What is the difference between A and BFS?*
+Ans:
+================================================================================================================
+A* Algorithm							BFS Algorithm
+================================================================================================================
+Uses a heuristic function.					Does not use a heuristic.
+Uses a priority queue.						Uses a normal queue.
+Considers path cost and estimated cost.				Explores level by level.
+Finds least-cost paths under suitable conditions.		Finds shortest paths in unweighted graphs.
+================================================================================================================
+
+Q12. What is the purpose of heapq in Python?
+Ans: The heapq module implements a priority queue using a heap.
+
+Q13. What happens if the heuristic value is zero?
+Ans: A* behaves like Uniform Cost Search because \(f(n)=g(n)\).
+
+Q14. What happens if the heuristic overestimates the actual cost?
+Ans: A* may fail to find the optimal path.
+
+Q15. Where is A algorithm used?*
+Ans: It is used in GPS navigation, robotics, video games, and pathfinding applications.
+
+Most important Python statements:
+- heapq.heappush() – Inserts an element into the priority queue.
+- heapq.heappop() – Removes the element with the lowest priority.
+- g_cost – Stores actual path costs.
+- heuristic – Stores estimated costs.
+- f_cost = new_cost + heuristic[neighbour] – Calculates total estimated cost.

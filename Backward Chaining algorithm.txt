@@ -1,0 +1,251 @@
+Q2) Implement the Backward Chaining Algorithm
+Technique Used: Backward Chaining in AI
+Theory : Backward Chaining is a goal-driven inference 
+technique used in AI and expert systems.
+It starts with a goal or conclusion and works backward 
+to check whether the available facts and rules can prove that goal.
+It follows a goal-directed approach by searching for 
+rules whose conclusions match the required goal.
+
+Working of Backward Chaining : 
+1. Start with the goal that needs to be proved.
+2. Check whether the goal is already present in the known facts.
+3. If the goal is not a fact, search for a rule that can produce the goal.
+4. Check the conditions or premises of that rule.
+5. Recursively try to prove each condition.
+6. If all conditions are proved, the goal is successfully proved.
+7. If no suitable rule or fact is found, the goal cannot be proved.
+
+Example : 
+Consider the following facts and rules:
+Facts:
+- It is raining.
+- The ground is wet.
+Rules:
+- Rule 1: If it is raining, then the ground is wet.
+- Rule 2: If the ground is wet, then the grass is slippery.
+Goal: Prove that the grass is slippery.
+
+Backward Chaining Process
+Goal: Grass is slippery
+	^
+	|
+Requires ground to be wet
+Ground is wet
+	^
+	|
+Requires rain
+Fact: It is raining
+
+Goal successfully proved!
+
+Algorithm : 
+1. Define the initial facts.
+2. Define the rules containing conditions and conclusions.
+3. Accept the goal to be proved.
+4. Check whether the goal exists in the facts.
+5. If it exists, return True.
+6. Otherwise, find a rule whose conclusion matches the goal.
+7. Check all conditions of that rule recursively.
+8. If all conditions are true, return True.
+9. If no rule can prove the goal, return False.
+10. Display whether the goal is proved or not.
+
+Python Program
+# Backward Chaining Algorithm
+# Initial facts
+facts = ["raining"]
+
+# Rules: Conditions -> Conclusion
+rules = [
+    (["raining"], "wet_ground"),
+    (["wet_ground"], "slippery_grass"),
+    (["sunny"], "dry_ground"),
+    (["dry_ground"], "cracked_ground")
+]
+
+# Backward Chaining Function
+def backward_chaining(goal, visited=None):
+    if visited is None:
+        visited = set()
+    # Check if goal is already a fact
+    if goal in facts:
+        print(goal, "is a known fact")
+        return True
+    # Avoid infinite recursion
+    if goal in visited:
+        return False
+    visited.add(goal)
+    # Search for a rule that proves the goal
+    for conditions, conclusion in rules:
+        if conclusion == goal:
+            print("Trying to prove:", goal)
+            # Check all conditions recursively
+            if all(
+                backward_chaining(condition, visited.copy())
+                for condition in conditions
+            ):
+                print("Successfully proved:", goal)
+                return True
+
+    print("Cannot prove:", goal)
+    return False
+# Main program
+goal = "slippery_grass"
+print("Goal:", goal)
+if backward_chaining(goal):
+    print("\nResult: Goal is TRUE")
+else:
+    print("\nResult: Goal is FALSE")
+
+Sample Output : 
+Goal: slippery_grass
+Trying to prove: slippery_grass
+Trying to prove: wet_ground
+raining is a known fact
+Successfully proved: wet_ground
+Successfully proved: slippery_grass
+Result: Goal is TRUE
+
+Explanation of Output : The goal is to prove that the grass is slippery.
+Step 1: Check the goal
+The algorithm starts with slippery_grass.
+It searches for a rule that concludes slippery_grass.
+Step 2: Apply Rule 2
+The rule is:
+IF wet_ground
+THEN slippery_grass
+Now, the algorithm tries to prove wet_ground.
+Step 3: Apply Rule 1
+The rule is:
+IF raining
+THEN wet_ground
+The algorithm checks whether raining is a known fact.
+Step 4: Check the fact
+Since raining is already present in the facts list, it is successfully proved.
+Step 5: Final Result
+- Raining = True
+- Wet Ground = True
+- Slippery Grass = True
+Therefore, the goal is successfully proved using Backward Chaining.
+
+Code Explanation : 
+=====================================================================================
+Function / Statement			Explanation
+=====================================================================================
+facts				Stores the known facts.
+rules				Stores conditions and their conclusions.
+goal				Stores the statement to be proved.
+backward_chaining()		Implements the backward reasoning process.
+if goal in facts		Checks whether the goal is already a known fact.
+if conclusion == goal		Finds a rule that can prove the goal.
+all()				Checks whether all conditions of a rule can be proved.
+visited				Prevents infinite recursion caused by cyclic rules.
+return True			Indicates that the goal is successfully proved.
+return False			Indicates that the goal cannot be proved.
+=====================================================================================
+
+Time and Space Complexity
+Let:
+- R = Number of rules.
+- D = Maximum depth of recursive reasoning.
+- B = Maximum number of alternative rules for a goal.
+==========================================================================================================
+Complexity						Description
+==========================================================================================================
+Time Complexity		Worst-case exponential, approximately O(B^D) for branching recursive rule search.
+Space Complexity	O(D) for the recursion stack and visited information along a search branch.
+==========================================================================================================
+Actual complexity depends on the number of rules, conditions, and alternative ways to prove a goal.
+
+Applications of Backward Chaining : 
+1. Expert systems.
+2. Medical diagnosis systems.
+3. Rule-based reasoning.
+4. Automated theorem proving.
+5. Knowledge-based systems.
+6. Troubleshooting systems.
+7. Artificial Intelligence decision-making.
+
+Advantages:
+- Goal-oriented reasoning technique.
+- Searches only for facts and rules relevant to the goal.
+- Useful in expert systems.
+- Easy to understand and implement.
+- Can solve logical reasoning problems.
+Limitations:
+- May require considerable time for complex rule systems.
+- Can cause repeated rule evaluation.
+- Cyclic rules may cause infinite recursion without cycle detection.
+- Performance depends on the number of rules and their structure.
+
+Viva Questions and Answers
+Q1. What is Backward Chaining?
+Backward Chaining is a goal-driven inference technique that starts with 
+a goal and works backward to find facts and rules that prove it.
+
+Q2. What type of reasoning is used in Backward Chaining?
+It uses goal-driven reasoning.
+
+Q3. Where is Backward Chaining used?
+It is used in expert systems, medical diagnosis, and knowledge-based systems.
+
+Q4. What is a fact?
+A fact is a known statement that is considered true in the knowledge base.
+
+Q5. What is a rule?
+A rule is a logical statement that defines conditions required to derive a conclusion.
+
+Q6. What is a goal?
+A goal is the statement or conclusion that the system needs to prove.
+
+Q7. What is the main difference between Forward and Backward Chaining?
+Forward Chaining starts with known facts and derives conclusions, 
+whereas Backward Chaining starts with a goal and searches for supporting facts.
+
+Q8. What is a knowledge base?
+A knowledge base is a collection of facts and rules used by an AI system for reasoning.
+
+Q9. What is the purpose of recursion in this program?
+Recursion is used to prove the conditions of a rule one by one.
+
+Q10. What does return True indicate?
+It indicates that the required goal has been successfully proved.
+
+Q11. What does return False indicate?
+It indicates that the goal cannot be proved using the available facts and rules.
+
+Q12. Why is a visited set used?
+It prevents repeated exploration of the same goal along 
+a reasoning branch and helps avoid infinite recursion.
+
+Q13. What is an inference engine?
+An inference engine is a component of an expert system 
+that applies logical rules to facts to derive conclusions.
+
+Q14. Is Backward Chaining data-driven or goal-driven?
+It is goal-driven.
+
+Q15. Give one example of Backward Chaining.
+To determine whether a patient has a disease, the system starts with 
+the suspected disease and checks whether the required symptoms and conditions are present.
+
+Quick Revision for Exam : 
+==================================================
+Point			Answer
+==================================================
+Algorithm		Backward Chaining
+Type			Inference Technique
+Reasoning		Goal-driven
+Starting Point		Goal
+Knowledge Base		Facts and Rules
+Main Function		backward_chaining()
+Technique		Recursion
+Cycle Prevention	Visited Set
+Output			Goal TRUE or FALSE
+Applications		Expert Systems, Diagnosis
+
+Important exam point: 
+Remember that Backward Chaining starts with the goal and works backward 
+to check whether the facts and rules can prove it. 
+The key difference is that Forward Chaining is data-driven, while Backward Chaining is goal-driven.

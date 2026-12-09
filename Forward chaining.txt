@@ -1,0 +1,194 @@
+Q2) Write a Python Program to Implement Forward Chaining
+
+Theory : 
+Forward Chaining is a data-driven reasoning technique used in Artificial Intelligence and 
+Expert Systems to derive new facts from existing facts and predefined rules.
+It starts with the available facts and applies rules to generate new facts until the goal is reached or no more new facts can be generated.
+Forward Chaining follows a bottom-up approach because it starts with known information and moves towards a conclusion.
+Important points : 
+1. Forward Chaining is a reasoning technique used in Artificial Intelligence.
+2. It is a data-driven approach.
+3. It starts with known facts.
+4. It applies IF-THEN rules to generate new facts.
+5. It continues until the goal is achieved or no new facts can be derived.
+6. It is commonly used in expert systems.
+7. It follows a bottom-up reasoning approach.
+Example
+Consider the following facts and rules.
+Initial Facts:
+- It is raining.
+- The road is wet.
+Rules:
+- Rule 1: IF it is raining THEN the road is wet.
+- Rule 2: IF the road is wet THEN driving is dangerous.
+- Rule 3: IF driving is dangerous THEN drive slowly.
+Forward Chaining Process
+Fact: It is raining
+Rule 1
+New Fact: Road is wet
+Rule 2
+New Fact: Driving is dangerous
+Rule 3
+Conclusion: Drive slowly
+
+Algorithm
+1. Start the program.
+2. Define a set of initial facts.
+3. Define a set of IF-THEN rules.
+4. Create a knowledge base to store facts.
+5. Check each rule to see whether its conditions are satisfied.
+6. If all conditions of a rule are true, add its conclusion to the knowledge base.
+7. Repeat the process until no new facts are generated.
+8. Display all the derived facts.
+9. Stop the program.
+4. Python Program
+
+code : 
+
+# Initial facts
+facts = {"raining"}
+
+# Rules in the form of (conditions, conclusion)
+rules = [
+    ({"raining"}, "road_wet"),
+    ({"road_wet"}, "driving_dangerous"),
+    ({"driving_dangerous"}, "drive_slowly"),
+    ({"road_wet", "poor_visibility"}, "accident_risk")
+]
+
+# Forward Chaining Function
+def forward_chaining(facts, rules):
+
+    new_fact_found = True
+
+    while new_fact_found:
+        new_fact_found = False
+
+        for conditions, conclusion in rules:
+
+            # Check whether all conditions are true
+            if conditions.issubset(facts):
+
+                # Add new conclusion if not already present
+                if conclusion not in facts:
+                    facts.add(conclusion)
+                    print("New Fact Derived:", conclusion)
+                    new_fact_found = True
+
+    return facts
+
+# Calling the function
+result = forward_chaining(facts, rules)
+
+# Display final facts
+print("\nFinal Knowledge Base:")
+for fact in sorted(result):
+    print(fact)
+
+Output : 
+New Fact Derived: road_wet
+New Fact Derived: driving_dangerous
+New Fact Derived: drive_slowly
+
+Final Knowledge Base:
+drive_slowly
+driving_dangerous
+raining
+road_wet
+Note: accident_risk is not derived because the initial fact poor_visibility is not available.
+
+Explanation of the Code (Short)
+=================================================================================================
+Code				Explanation
+=================================================================================================
+facts = {"raining"}		Defines the initial facts.
+rules = [...]			Defines IF-THEN rules.
+def forward_chaining()		Defines the Forward Chaining function.
+new_fact_found = True		Controls the repetition of the process.
+while new_fact_found:		Repeats until no new facts are found.
+conditions.issubset(facts)	Checks whether all rule conditions exist in the knowledge base.
+facts.add(conclusion)		Adds a newly derived fact.
+return facts			Returns the final knowledge base.
+sorted(result)			Displays the final facts in sorted order.
+=================================================================================================
+
+Time and Space Complexity
+Time Complexity: For a simple implementation with R rules and F possible facts, the algorithm may require multiple iterations.
+A basic upper-bound description is: O(R x F x C)
+
+Where:
+- R = Number of rules.
+- F = Number of possible facts.
+- C = Maximum number of conditions checked per rule.
+Space Complexity: O(F+R)
+
+Where:
+- F = Number of facts.
+- R = Number of rules stored.
+
+Applications of Forward Chaining : 
+1. Expert Systems – Used to make decisions based on predefined rules.
+2. Medical Diagnosis – Helps derive possible diseases from symptoms.
+3. Weather Prediction – Derives conclusions from weather conditions.
+4. Business Decision Systems – Used for automated decision-making.
+5. Fraud Detection – Identifies suspicious activities using predefined rules.
+6. Artificial Intelligence – Used in rule-based reasoning systems.
+
+Viva Questions and Answers :
+These are important viva questions for your practical examination.
+
+Q1. What is Forward Chaining?
+Ans: Forward Chaining is a reasoning technique in AI that starts with known facts and applies rules to derive new facts.
+
+Q2. Which approach does Forward Chaining follow?
+Ans: It follows a data-driven or bottom-up approach.
+
+Q3. What is a knowledge base?
+Ans: A knowledge base is a collection of facts and rules used by an AI system to make decisions.
+
+Q4. What is a rule in Forward Chaining?
+Ans: A rule is an IF-THEN statement used to derive new facts from existing facts.
+
+Q5. What is the starting point of Forward Chaining?
+Ans: It starts with the initial set of known facts.
+
+Q6. When does Forward Chaining stop?
+Ans: It stops when the goal is reached (in a goal-directed implementation) or when no new facts can be derived.
+
+Q7. What is data-driven reasoning?
+Ans: Data-driven reasoning means starting with available data or facts and deriving conclusions from them.
+
+Q8. What is the difference between Forward Chaining and Backward Chaining?
+Ans:
+Forward Chaining			Backward Chaining
+Starts with facts.			Starts with a goal.
+Data-driven approach.			Goal-driven approach.
+Moves from facts to conclusions.	Moves from goal to supporting facts.
+Bottom-up approach.			Top-down approach.
+
+Q9. What is an IF-THEN rule?
+Ans: It is a conditional statement in which IF represents a condition and THEN represents the conclusion.
+
+Q10. Is Forward Chaining used in Expert Systems?
+Ans: Yes, it is commonly used in rule-based expert systems.
+
+Q11. What is the purpose of issubset() in Python?
+Ans: It checks whether all elements of one set are present in another set.
+
+Q12. What is the purpose of facts.add()?
+Ans: It adds a new fact to the knowledge base.
+
+Q13. Why do we use a while loop?
+Ans: To repeatedly apply rules until no new facts are generated.
+
+Q14. Can Forward Chaining derive multiple facts?
+Ans: Yes, it can derive multiple new facts by applying different rules.
+
+Q15. What happens if no rule condition is satisfied?
+Ans: No new facts are generated, and the algorithm terminates.
+
+Most important Python statements:
+- facts = {"raining"} – Creates initial facts.
+- conditions.issubset(facts) – Checks rule conditions.
+- facts.add(conclusion) – Adds a new fact.
+- while new_fact_found: – Repeats the inference process.

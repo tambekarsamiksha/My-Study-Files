@@ -1,0 +1,319 @@
+Q2) Write a Python Program to Implement Goal Stack Planning
+Theory :
+Goal Stack Planning is an Artificial Intelligence planning technique used to find 
+a sequence of actions required to achieve a specific goal from an initial state.
+It uses a stack data structure to manage goals and actions. 
+The main idea is to break a complex goal into smaller sub-goals and solve them one by one.
+Goal Stack Planning is commonly used in automated planning and problem-solving systems.
+
+Important points : 
+1. Goal Stack Planning is used in Artificial Intelligence.
+2. It follows a goal-driven approach.
+3. It uses a Stack data structure (LIFO – Last In, First Out).
+4. It starts with an initial state and a goal state.
+5. Complex goals are divided into smaller sub-goals.
+6. Each action has preconditions and effects.
+7. Actions are executed when their preconditions are satisfied.
+8. Planning continues until the final goal is achieved.
+Important terms : 
+Term			Meaning
+Initial State		The starting condition of the problem.
+Goal State		The desired final condition.
+Stack			Stores goals and actions to be processed.
+Operator		An action that changes the current state.
+Preconditions		Conditions that must be true before an action.
+Effects			Changes produced after executing an action.
+
+Example: Blocks World Problem
+Consider three blocks A, B, and C.
+
+Initially:
+- Block A is on the table.
+- Block B is on the table.
+- Block C is on the table.
+Goal:
+- Block A should be on B.
+- Block B should be on C.
+
+The planner finds a sequence of actions to achieve the goal:
+1. Pick up block B.
+2. Stack block B on block C.
+3. Pick up block A.
+4. Stack block A on block B.
+Final arrangement: A is on B, and B is on C.
+
+Working of Goal Stack Planning : 
+Goal Stack Planning works as follows:
+1. Start with the initial state.
+2. Push the required goal onto the stack.
+3. Check whether the goal is already satisfied.
+4. If the goal is not satisfied, select an appropriate operator.
+5. Push the operator's preconditions onto the stack.
+6. Satisfy the preconditions one by one.
+7. Execute the operator after all its preconditions are satisfied.
+8. Update the current state.
+9. Continue until the goal is achieved or no valid plan is found.
+
+Algorithm : 
+1. Start the program.
+2. Define the initial state.
+3. Define the goal state.
+4. Define the available operators and their preconditions.
+5. Create an empty stack.
+6. Push the goal conditions onto the stack.
+7. Check the top element of the stack.
+8. If it is already true, remove it from the stack.
+9. If it is an unsatisfied goal, select an operator that can achieve it.
+10. Push the operator and its preconditions onto the stack.
+11. If it is an executable action, perform the action and update the state.
+12. Repeat until all goals are satisfied.
+13. Display the final state and action plan.
+14. Stop the program.
+
+Python Program : 
+The following program implements a simplified Goal Stack Planning approach using the Blocks World problem.
+
+Problem: Arrange three blocks so that A is on B and B is on C.
+
+
+# Initial state
+initial_state = {
+    "A_on_table",
+    "B_on_table",
+    "C_on_table",
+    "A_clear",
+    "B_clear",
+    "C_clear",
+    "hand_empty"
+}
+
+# Goal state
+goal_state = {
+    "A_on_B",
+    "B_on_C"
+}
+
+# Stack for storing goals and actions
+stack = []
+
+# List to store the final plan
+plan = []
+
+# Current state
+state = initial_state.copy()
+
+# Define operators
+operators = {
+    "Pick_B": {
+        "preconditions": {"B_on_table", "B_clear", "hand_empty"},
+        "delete": {"B_on_table", "B_clear", "hand_empty"},
+        "add": {"holding_B"}
+    },
+
+    "Stack_B_on_C": {
+        "preconditions": {"holding_B", "C_clear"},
+        "delete": {"holding_B", "C_clear"},
+        "add": {"B_on_C", "B_clear", "hand_empty"}
+    },
+
+    "Pick_A": {
+        "preconditions": {"A_on_table", "A_clear", "hand_empty"},
+        "delete": {"A_on_table", "A_clear", "hand_empty"},
+        "add": {"holding_A"}
+    },
+
+    "Stack_A_on_B": {
+        "preconditions": {"holding_A", "B_clear"},
+        "delete": {"holding_A", "B_clear"},
+        "add": {"A_on_B", "A_clear", "hand_empty"}
+    }
+}
+
+# Goal Stack Planning function
+def goal_stack_planning():
+
+    print("Initial State:", state)
+    print("Goal State:", goal_state)
+
+    # Push goals onto stack
+    stack.append(("GOAL", goal_state))
+
+    while stack:
+
+        item = stack.pop()
+
+        # If item is a goal
+        if item[0] == "GOAL":
+
+            goals = item[1]
+
+            if goals.issubset(state):
+                continue
+
+            # Find an operator that achieves an unsatisfied goal
+            operator_found = False
+
+            for goal in sorted(goals):
+                if goal not in state:
+
+                    for name, op in operators.items():
+                        if goal in op["add"]:
+
+                            # Push operator and its preconditions
+                            stack.append(("ACTION", name))
+                            stack.append(("GOAL", op["preconditions"]))
+
+                            operator_found = True
+                            break
+
+                    if operator_found:
+                        break
+
+        # If item is an action
+        elif item[0] == "ACTION":
+
+            action = item[1]
+            op = operators[action]
+
+            # Execute action if preconditions are satisfied
+            if op["preconditions"].issubset(state):
+
+                state.difference_update(op["delete"])
+                state.update(op["add"])
+
+                plan.append(action)
+                print("Action Executed:", action)
+
+            else:
+                print("Preconditions not satisfied:", action)
+
+    print("\nFinal State:", state)
+    print("\nPlan:", plan)
+
+    if goal_state.issubset(state):
+        print("\nGoal Achieved Successfully!")
+    else:
+        print("\nGoal Not Achieved!")
+
+
+# Calling the function
+goal_stack_planning()
+
+Output : 
+
+Initial State: {'A_on_table', 'B_on_table',
+'C_on_table', 'A_clear', 'B_clear',
+'C_clear', 'hand_empty'}
+
+Goal State: {'A_on_B', 'B_on_C'}
+
+Action Executed: Pick_B
+Action Executed: Stack_B_on_C
+Action Executed: Pick_A
+Action Executed: Stack_A_on_B
+
+Final State: {'B_on_C', 'A_on_B',
+'A_clear', 'C_clear', 'hand_empty'}
+
+Plan: ['Pick_B', 'Stack_B_on_C',
+'Pick_A', 'Stack_A_on_B']
+
+Goal Achieved Successfully!
+The order of facts in the printed sets may differ because Python sets are unordered.
+
+Explanation of the Code (Short) : 
+=====================================================================================
+Code				Explanation
+=====================================================================================
+initial_state = {...}		Defines the initial conditions of the blocks.
+goal_state = {...}		Defines the required final conditions.
+stack = []			Creates an empty stack.
+plan = []			Stores the sequence of actions.
+operators = {...}		Defines actions, preconditions, and effects.
+stack.append()			Pushes goals or actions onto the stack.
+stack.pop()			Removes the top element from the stack.
+goals.issubset(state)		Checks whether all goals are achieved.
+op["preconditions"]		Checks the conditions required for an action.
+state.difference_update()	Removes facts that are no longer true.
+state.update()			Adds new facts to the current state.
+plan.append(action)		Stores the executed action.
+=====================================================================================
+
+Time and Space Complexity
+The complexity of Goal Stack Planning depends on the number of goals, available operators, and possible planning choices.
+
+Time Complexity:
+In the worst case, planning can involve exploring many possible action sequences. 
+A general search-based upper bound can be exponential: O(b^d)
+Where:
+- b = Number of possible planning choices.
+- d = Depth of the planning search.
+Space Complexity: O(b^d)
+
+Applications of Goal Stack Planning : 
+1. Robotics – Used to plan the sequence of actions performed by robots.
+2. Automated Planning – Used to generate plans for achieving goals.
+3. Blocks World Problem – Used to arrange blocks in a required order.
+4. Artificial Intelligence – Used in intelligent problem-solving systems.
+5. Manufacturing – Used for planning production activities.
+6. Game Development – Used for planning actions to achieve specific objectives.
+
+Viva Questions and Answers
+Q1. What is Goal Stack Planning?
+Ans: Goal Stack Planning is an AI planning technique that uses a stack to manage goals, sub-goals, and actions to achieve a desired state.
+
+Q2. Which data structure is used in Goal Stack Planning?
+Ans: Stack.
+
+Q3. What is LIFO?
+Ans: LIFO stands for Last In, First Out. The last inserted element is removed first.
+
+Q4. What is an initial state?
+Ans: The initial state represents the starting conditions of a problem.
+
+Q5. What is a goal state?
+Ans: The goal state represents the desired final conditions of a problem.
+
+Q6. What is an operator in AI planning?
+Ans: An operator is an action that changes the current state of a problem.
+
+Q7. What are preconditions?
+Ans: Preconditions are conditions that must be satisfied before executing an action.
+
+Q8. What are effects?
+Ans: Effects are the changes produced in the current state after executing an action.
+
+Q9. What is the Blocks World problem?
+Ans: It is a classical AI planning problem in which blocks are arranged in a specific order using actions such as picking up and stacking.
+
+Q10. What is a sub-goal?
+Ans: A sub-goal is a smaller goal that must be achieved to accomplish the main goal.
+
+Q11. What is the purpose of stack.append()?
+Ans: It inserts an element at the top of the stack.
+
+Q12. What is the purpose of stack.pop()?
+Ans: It removes and returns the top element of the stack.
+
+Q13. What happens when a goal is already satisfied?
+Ans: The goal is removed from the stack without executing any additional action.
+
+Q14. What is the difference between Goal Stack Planning and Forward Chaining?
+Ans:
+Goal Stack Planning			Forward Chaining
+===============================================================================
+Used for planning actions.		Used for logical reasoning.
+Uses a stack.				Uses facts and rules.
+Breaks goals into sub-goals.		Derives new facts from existing facts.
+Goal-driven planning approach.		Data-driven reasoning approach.
+===============================================================================
+
+Q15. Where is Goal Stack Planning used?
+Ans: It is used in robotics, automated planning, intelligent systems, and problem-solving applications.
+
+Most important Python statements:
+- stack.append() – Pushes an element onto the stack.
+- stack.pop() – Removes the top element.
+- goals.issubset(state) – Checks whether goals are satisfied.
+- state.update() – Adds new facts.
+- state.difference_update() – Removes old facts.

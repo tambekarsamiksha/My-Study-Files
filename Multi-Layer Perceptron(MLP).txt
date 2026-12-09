@@ -1,0 +1,242 @@
+Q2) Write a Python Program to Implement a Multi-Layer Neural Network (MLP)
+Theory
+A Multi-Layer Perceptron (MLP) is a type of Artificial Neural Network (ANN) 
+that consists of multiple layers of interconnected neurons.
+It is a feed-forward neural network in which information moves from the input layer towards the output layer.
+
+An MLP generally consists of three types of layers:
+1. Input Layer: Receives input data and passes it to the hidden layer.
+2. Hidden Layer: Processes information using weights, biases, and activation functions.
+3. Output Layer: Produces the final prediction.
+
+Working of MLP
+1. Input data is provided to the input layer.
+2. Each input is multiplied by its corresponding weight.
+3. Bias is added to the weighted sum.
+4. An activation function is applied.
+5. The output is compared with the expected output.
+6. The error is calculated.
+7. Backpropagation updates the weights and biases to reduce the error.
+8. The process repeats until the network learns the patterns.
+Important Formulas : 
+Weighted Sum: z = summation i=1 n wixi + b (summation i runs from 1 to n)
+Where:
+- xi = Input value
+- wi = Weight
+- b = Bias
+Sigmoid Activation Function:  f(x) = 1 / 1 + e^{-x}
+
+Error Function (Mean Squared Error): 
+ MSE = 1/n summation i=1 n yi - yi^hat)^2
+
+Where yi is the actual output and yi hat is the predicted output.
+3. Algorithm
+1. Import the required Python libraries.
+2. Prepare the training dataset.
+3. Define the input and output layers.
+4. Create the MLP model with one or more hidden layers.
+5. Initialize weights and biases.
+6. Perform forward propagation.
+7. Calculate the prediction error.
+8. Apply backpropagation to update weights.
+9. Train the network for a specified number of epochs.
+10. Predict the output using the trained model.
+11. Display the predicted results.
+
+Python Program
+
+# Import required libraries
+import numpy as np
+from sklearn.neural_network import MLPClassifier
+
+# Training dataset (XOR problem)
+X = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+
+# Expected output
+y = np.array([0, 1, 1, 0])
+
+# Create Multi-Layer Perceptron model
+model = MLPClassifier(
+    hidden_layer_sizes=(4,),
+    activation='tanh',
+    solver='lbfgs',
+    max_iter=5000,
+    random_state=42
+)
+
+# Train the model
+model.fit(X, y)
+
+# Predict output
+predictions = model.predict(X)
+
+# Display results
+print("Input Data:")
+print(X)
+
+print("\nActual Output:")
+print(y)
+
+print("\nPredicted Output:")
+print(predictions)
+
+# Test a new input
+new_input = np.array([[0, 1]])
+result = model.predict(new_input)
+
+print("\nPrediction for input [0, 1]:")
+print(result[0])
+
+Sample Output :
+Input Data:
+[[0 0]
+ [0 1]
+ [1 0]
+ [1 1]]
+
+Actual Output:
+[0 1 1 0]
+
+Predicted Output:
+[0 1 1 0]
+
+Prediction for input [0, 1]:
+1
+
+Model trained successfully
+Note: The exact training process and convergence depend on the library version and environment. The expected classification result is [0 1 1 0].
+
+Explanation of the Output : 
+The XOR operation produces the following results:
+Input 1	Input 2	Expected Output
+0	0	0
+0	1	1
+1	0	1
+1	1	0
+
+The MLP model learns the relationship between the input and output values during training.
+
+After training, it predicts the correct XOR output for all four input combinations.
+
+For example:
+- Input: [0, 1]
+- Predicted Output: 1
+Therefore, the model successfully learns the XOR pattern.
+
+Code Explanation:
+=================================================================================================
+Function / Statement			Explanation
+=================================================================================================
+numpy					Used to create and manage numerical arrays.
+MLPClassifier				Creates a Multi-Layer Perceptron classification model.
+X					Stores the input training data.
+y					Stores the expected output values.
+hidden_layer_sizes=(4,)			Creates one hidden layer containing four neurons.
+activation='tanh'			Uses the tanh activation function.
+solver='lbfgs'				Uses an optimization algorithm to train the network.
+max_iter=5000				Sets the maximum number of training iterations.
+model.fit()				Trains the neural network.
+model.predict()				Predicts output for the given input.
+==================================================================================================
+8. Time and Space Complexity
+The complexity of an MLP depends on the number of layers, neurons, training samples, and training iterations.
+
+Let:
+- N = Number of training samples.
+- E = Number of training iterations or epochs.
+- W = Total number of network weights and biases.
+=========================================================================================================
+Complexity						Description
+=========================================================================================================
+Time Complexity		Approximately O(E x N x W) for standard full-batch training.
+Space Complexity	Approximately O(W + N), including model parameters and stored training data.
+=========================================================================================================
+These are simplified estimates; actual complexity depends on the optimization method and implementation.
+
+Applications of MLP: 
+1. Image recognition.
+2. Speech recognition.
+3. Handwriting recognition.
+4. Medical diagnosis.
+5. Weather prediction.
+6. Fraud detection.
+7. Classification and prediction.
+8. Pattern recognition.
+
+Advantages:
+- Can learn complex nonlinear relationships.
+- Supports classification and regression tasks.
+- Can solve problems such as XOR.
+- Learns patterns from training data.
+- Can be used in many real-world applications.
+Limitations:
+- Requires sufficient training data.
+- Training can be computationally expensive.
+- Selecting the correct number of hidden layers and neurons can be difficult.
+- May overfit the training data.
+- Performance depends on parameter selection.
+
+Viva Questions and Answers
+Q1. What is MLP?
+MLP stands for Multi-Layer Perceptron. It is a feed-forward artificial neural network consisting of input, hidden, and output layers.
+
+Q2. What is an Artificial Neural Network?
+An Artificial Neural Network is a computational model inspired by the structure and functioning of the human brain.
+
+Q3. What are the three main layers of MLP?
+Input layer, hidden layer, and output layer.
+
+Q4. What is a neuron?
+A neuron is the basic processing unit of a neural network that receives inputs, applies weights and bias, and produces an output.
+
+Q5. What is an activation function?
+An activation function introduces nonlinearity into a neural network and determines the output of a neuron.
+
+Q6. What is the sigmoid activation function?
+It is an activation function that converts values into a range between 0 and 1.
+
+Q7. What is backpropagation?
+Backpropagation is a learning algorithm that calculates errors and updates network weights to reduce the prediction error.
+
+Q8. What is forward propagation?
+Forward propagation is the process of passing input data through the network to generate an output.
+
+Q9. What is an epoch?
+An epoch is one complete pass through the entire training dataset.
+
+Q10. What is a weight in a neural network?
+A weight represents the strength of the connection between two neurons.
+
+Q11. What is bias?
+Bias is an additional parameter that helps a neuron adjust its output.
+
+Q12. Why is the XOR problem used in MLP?
+The XOR problem is used because it is not linearly separable and demonstrates the importance of hidden layers.
+
+Q13. Which Python library is used in this program?
+The scikit-learn library is used to implement the MLP model.
+
+Q14. What is the purpose of model.fit()?
+It trains the MLP model using the given training dataset.
+
+Q15. What is the purpose of model.predict()?
+It predicts the output for new or existing input data using the trained model.
+
+Quick Revision for Exam
+Point				Answer
+Full Form			Multi-Layer Perceptron
+Type				Artificial Neural Network
+Network				Feed-forward
+Layers				Input, Hidden, Output
+Learning Algorithm		Backpropagation
+Activation Function		tanh
+Python Library			Scikit-learn
+Model				MLPClassifier
+Training Function		model.fit()
+Prediction Function		model.predict()
+Example				XOR Problem

@@ -1,0 +1,181 @@
+Q2) Write a Python Program to Implement Breadth First Search (BFS) on a Graph
+
+Theory : 
+Breadth First Search (BFS) is a graph traversal algorithm used to visit all the vertices of a graph systematically.
+BFS starts from a selected source vertex and explores all its adjacent (neighbouring) vertices first. 
+After visiting all the immediate neighbours, it moves to the next level of vertices.
+BFS uses a Queue (FIFO – First In, First Out) data structure to maintain the order of vertices to be visited.
+Important points : 
+1. BFS stands for Breadth First Search.
+2. It is used for traversing graphs and trees.
+3. It uses a Queue data structure.
+4. It follows the FIFO (First In, First Out) principle.
+5. It visits vertices level by level.
+6. It uses a visited list or set to avoid visiting the same vertex repeatedly.
+7. BFS can find the shortest path in an unweighted graph.
+Example of BFS traversal
+Consider the following graph:
+			A
+			|
+		-----------------
+		|		|
+		B		C
+		|		|
+	   -------------   ------------
+	   |           |   |          |
+           D           E   F          G
+
+
+Example graph showing level-wise traversal.
+Suppose we start BFS from vertex A.
+Traversal order: A → B → C → D → E → F → G
+
+Algorithm : 
+1. Start the program.
+2. Create a graph using an adjacency list.
+3. Select the starting vertex.
+4. Create an empty queue.
+5. Create an empty visited set.
+6. Insert the starting vertex into the queue and mark it as visited.
+7. Repeat while the queue is not empty:
+   - Remove the first vertex from the queue.
+   - Print the removed vertex.
+   - Visit all its adjacent vertices.
+   - If an adjacent vertex is not visited, mark it as visited and insert it into the queue.
+8. Stop when the queue becomes empty.
+9. End the program.
+4. Python Program
+Copy and paste this complete code into a Jupyter Notebook cell.
+
+from collections import deque
+# Creating a graph using adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+# BFS Function
+def BFS(graph, start):
+    visited = set()
+    queue = deque()
+
+    # Mark starting node as visited
+    visited.add(start)
+    queue.append(start)
+
+    print("BFS Traversal:")
+
+    while queue:
+        vertex = queue.popleft()
+        print(vertex, end=" ")
+
+        # Visit adjacent vertices
+        for neighbour in graph[vertex]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+# Calling BFS function
+BFS(graph, 'A')
+
+Output : 
+BFS Traversal:
+A B C D E F
+
+Explanation of the Code (Short) : 
+=============================================================================
+Code				Explanation
+=============================================================================
+from collections import deque	Imports deque for implementing a queue.
+graph = {...}			Creates a graph using an adjacency list.
+def BFS(graph, start)		Defines the BFS function.
+visited = set()			Stores already visited vertices.
+queue = deque()			Creates an empty queue.
+visited.add(start)		Marks the starting vertex as visited.
+queue.append(start)		Inserts the starting vertex into the queue.
+queue.popleft()			Removes the first vertex from the queue.
+for neighbour in graph[vertex]	Checks all adjacent vertices.
+queue.append(neighbour)		Adds unvisited neighbours to the queue.
+=============================================================================
+
+7. Time and Space Complexity
+Time Complexity: O(V+E)
+
+Where:
+- V = Number of vertices.
+- E = Number of edges.
+Space Complexity: O(V)
+
+Because BFS uses a queue and a visited set to store vertices.
+8. Applications of BFS
+1. Finding the shortest path in an unweighted graph.
+2. Social networking websites to find connections between people.
+3. Web crawling and searching.
+4. Network broadcasting.
+5. Finding connected components in a graph.
+6. GPS and route-finding applications (for unweighted graphs).
+
+Viva Questions and Answers
+These are important viva questions for your practical examination.
+
+Q1. What is BFS?
+Ans: BFS stands for Breadth First Search. It is a graph traversal algorithm that visits vertices level by level.
+
+Q2. Which data structure is used in BFS?
+Ans: Queue (FIFO).
+
+Q3. What is FIFO?
+Ans: FIFO stands for First In, First Out. The element inserted first is removed first.
+
+Q4. What is a graph?
+Ans: A graph is a non-linear data structure consisting of vertices (nodes) and edges (connections).
+
+Q5. What is an adjacency list?
+Ans: An adjacency list is a representation of a graph in which each vertex stores a list of its neighbouring vertices.
+
+Q6. Why do we use a visited set in BFS?
+Ans: To avoid visiting the same vertex repeatedly and prevent infinite loops.
+
+Q7. What is the time complexity of BFS?
+Ans: O(V + E), where V is the number of vertices and E is the number of edges.
+
+Q8. What is the space complexity of BFS?
+Ans: O(V).
+
+Q9. Can BFS find the shortest path?
+Ans: Yes, BFS finds the shortest path in an unweighted graph.
+
+Q10. What is the difference between BFS and DFS?
+Ans:
+==================================================================================
+BFS						|DFS				 |
+==================================================================================
+Breadth First Search				|Depth First Search              |
+Uses Queue					|Uses Stack or Recursion         |
+Visits level by level				|Goes deep first                 |
+Finds shortest path in unweighted graphs	|Does not guarantee shortest path|
+==================================================================================
+
+Q11. What is deque in Python?
+Ans: Deque is a double-ended queue that allows insertion and deletion from both ends.
+
+Q12. What does popleft() do?
+Ans: It removes and returns the leftmost element from the queue.
+
+Q13. Is BFS applicable to directed and undirected graphs?
+Ans: Yes, BFS can be used for both directed and undirected graphs.
+
+Q14. What happens if the graph is disconnected?
+Ans: BFS starting from one vertex visits only the vertices reachable from that starting vertex.
+
+Q15. What is the difference between a vertex and an edge?
+Ans: A vertex represents a node, while an edge represents a connection between two vertices.
+
+Most important lines to remember:
+- queue.append(start) – Insert element.
+- queue.popleft() – Remove element.
+- visited.add(start) – Mark as visited.
+- if neighbour not in visited: – Check whether visited.

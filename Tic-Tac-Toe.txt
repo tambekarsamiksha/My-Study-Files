@@ -1,0 +1,291 @@
+Q2) Write a Python Program for the Minimax Algorithm for Tic-Tac-Toe
+Theory
+Minimax Algorithm is a decision-making algorithm used in Artificial Intelligence for two-player games. 
+It helps a computer select the best possible move by considering all possible future moves of the players.
+It is commonly used in games such as Tic-Tac-Toe, Chess, and Checkers.
+Minimax works on two types of players:
+1. MAX Player: Tries to maximize the score and selects the best possible move.
+2. MIN Player: Tries to minimize the score and selects the move that reduces the opponent's chances of winning.
+The algorithm builds a game tree and evaluates possible game outcomes. It assumes that both players play optimally.
+
+Important points : 
+- Minimax is an adversarial search algorithm.
+- It is used in two-player games.
+- It follows a depth-first search approach.
+- MAX tries to get the highest score.
+- MIN tries to get the lowest score.
+- It selects the optimal move by evaluating possible outcomes.
+- In Tic-Tac-Toe, X is considered MAX and O is considered MIN in our program.
+Scoring system
+Game result	Score
+X wins (MAX)	+10
+O wins (MIN)	-10
+Draw 		  0
+
+3. Working of Minimax Algorithm : 
+
+The working process is:
+1. The computer checks all available positions.
+2. It generates possible future game states.
+3. It evaluates each possible outcome.
+4. It assigns scores to winning, losing, and drawing states.
+5. MAX selects the highest score.
+6. MIN selects the lowest score.
+7. The computer chooses the best possible move.
+
+Algorithm : 
+1. Start the program.
+2. Create an empty 3×3 Tic-Tac-Toe board.
+3. Define a function to check whether a player has won.
+4. Define a function to check whether the board is full.
+5. Define the Minimax function.
+6. If X wins, return +10.
+7. If O wins, return -10.
+8. If the game is a draw, return 0.
+9. If it is MAX's turn, select the maximum score.
+10. If it is MIN's turn, select the minimum score.
+11. Repeat until a player wins or the game ends in a draw.
+12. Display the final result.
+13. Stop the program.
+
+Python Program : 
+
+# Creating an empty board
+board = [" " for i in range(9)]
+
+# Function to display the board
+def display_board():
+    print()
+    for i in range(0, 9, 3):
+        print(" | ".join(board[i:i+3]))
+        if i < 6:
+            print("--+---+--")
+    print()
+
+# Function to check winner
+def check_winner(player):
+    win_positions = [
+        (0, 1, 2), (3, 4, 5), (6, 7, 8),
+        (0, 3, 6), (1, 4, 7), (2, 5, 8),
+        (0, 4, 8), (2, 4, 6)
+    ]
+
+    for a, b, c in win_positions:
+        if board[a] == board[b] == board[c] == player:
+            return True
+    return False
+
+# Minimax function
+def minimax(is_max):
+    
+    if check_winner("X"):
+        return 10
+
+    if check_winner("O"):
+        return -10
+
+    if " " not in board:
+        return 0
+
+    if is_max:
+        best_score = -1000
+
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "X"
+                score = minimax(False)
+                board[i] = " "
+                best_score = max(score, best_score)
+
+        return best_score
+
+    else:
+        best_score = 1000
+
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "O"
+                score = minimax(True)
+                board[i] = " "
+                best_score = min(score, best_score)
+
+        return best_score
+
+# Function for computer's move
+def computer_move():
+    best_score = -1000
+    best_move = -1
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = "X"
+            score = minimax(False)
+            board[i] = " "
+
+            if score > best_score:
+                best_score = score
+                best_move = i
+
+    board[best_move] = "X"
+
+# Main game
+print("TIC TAC TOE")
+print("You are O, Computer is X")
+print("Enter position from 1 to 9")
+
+display_board()
+
+while True:
+
+    # Human move
+    move = int(input("Enter your move (1-9): ")) - 1
+
+    if move < 0 or move > 8 or board[move] != " ":
+        print("Invalid move! Try again.")
+        continue
+
+    board[move] = "O"
+    display_board()
+
+    if check_winner("O"):
+        print("You Win!")
+        break
+
+    if " " not in board:
+        print("Game Draw!")
+        break
+
+    # Computer move
+    print("Computer is thinking...")
+    computer_move()
+    display_board()
+
+    if check_winner("X"):
+        print("Computer Wins!")
+        break
+
+    if " " not in board:
+        print("Game Draw!")
+        break
+
+
+Sample Output : 
+The output depends on the moves entered by the user. 
+For example:
+TIC TAC TOE
+You are O, Computer is X
+Enter position from 1 to 9
+
+  |   |
+--+---+--
+  |   |
+--+---+--
+  |   |
+
+Enter your move (1-9): 1
+
+O |   |
+--+---+--
+  |   |
+--+---+--
+  |   |
+
+Computer is thinking...
+
+O |   | X
+--+---+--
+  |   |
+--+---+--
+  |   |
+
+
+Illustrative partial output. The computer's exact move depends on the order in which equally scoring moves are checked.
+
+Note: The computer plays optimally. Therefore, if you also play optimally, the game will end in a draw.
+Explanation of the Code (Short) : 
+Code						Explanation
+board = [" " for i in range(9)]			Creates an empty game board.
+display_board()					Displays the Tic-Tac-Toe board.
+check_winner(player)				Checks whether X or O has won.
+minimax(is_max)					Implements the Minimax algorithm.
+check_winner("X")				Checks whether MAX has won.
+check_winner("O")				Checks whether MIN has won.
+if is_max:					Checks whether it is MAX's turn.
+max(score, best_score)				Selects the maximum score.
+min(score, best_score)				Selects the minimum score.
+computer_move()					Finds and executes the computer's best move.
+input()						Accepts the user's move.
+
+8. Time and Space Complexity
+Time Complexity: O(b^d)
+Where:
+- b = Branching factor (number of possible moves).
+- d = Maximum depth of the game tree.
+For Tic-Tac-Toe, the maximum initial number of possible moves is 9.
+
+Space Complexity: O(d)
+
+The recursive Minimax implementation uses stack space proportional to the maximum search depth.
+9. Applications of Minimax Algorithm
+1. Tic-Tac-Toe games.
+2. Chess and Checkers.
+3. Artificial Intelligence game development.
+4. Decision-making systems.
+5. Two-player strategy games.
+6. Competitive game-playing agents.
+
+Viva Questions and Answers : 
+Q1. What is the Minimax algorithm?
+Ans: Minimax is an AI algorithm used to find the best possible move in two-player games.
+
+Q2. Why is it called Minimax?
+Ans: Because one player tries to maximize the score while the opponent tries to minimize the score.
+
+Q3. What is MAX player?
+Ans: MAX is the player who tries to get the highest possible score.
+
+Q4. What is MIN player?
+Ans: MIN is the player who tries to get the lowest possible score.
+
+Q5. What is a game tree?
+Ans: A game tree is a tree structure that represents all possible moves and outcomes of a game.
+
+Q6. What is the purpose of the Minimax algorithm?
+Ans: To select the optimal move by evaluating all possible future game states.
+
+Q7. Which search technique is used in Minimax?
+Ans: Depth First Search (DFS) using recursion.
+
+Q8. What is the scoring system used in this program?
+Ans:
+- X wins = +10
+- O wins = -10
+- Draw = 0
+
+Q9. What is a terminal state?
+Ans: A terminal state is the final state of a game where a player wins or the game ends in a draw.
+
+Q10. What is recursion?
+Ans: Recursion is a programming technique in which a function calls itself.
+
+Q11. What is the time complexity of Minimax?
+Ans: O(b^d), where b is the branching factor and d is the depth of the game tree.
+
+Q12. Can Minimax be used in Chess?
+Ans: Yes, Minimax can be used in Chess to select the best possible move.
+
+Q13. What happens when both players play optimally in Tic-Tac-Toe?
+Ans: The game ends in a draw.
+
+Q14. What is Alpha-Beta Pruning?
+Ans: Alpha-Beta Pruning is an optimization technique that reduces the number of game tree nodes evaluated by Minimax.
+
+Q15. What is the difference between Minimax and Alpha-Beta Pruning?
+Ans: Minimax evaluates possible game states, whereas Alpha-Beta Pruning eliminates branches that cannot affect the final decision.
+
+Most important statements to remember:
+- max() – Selects the highest score.
+- min() – Selects the lowest score.
+- minimax() – Evaluates possible future moves.
+- check_winner() – Checks the winning condition.
+- computer_move() – Selects the computer's best move.
